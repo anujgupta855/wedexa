@@ -1,0 +1,19 @@
+Apni real photos isi `images/` folder me niche diye gaye exact naam se save karein:
+
+  logo.jpg          -> Brand Logo (Top Navbar, Mobile Menu & Footer)
+  hero-1.jpg        -> Hero Slider Photo 1
+  hero-2.jpg        -> Hero Slider Photo 2
+  hero-3.jpg        -> Hero Slider Photo 3
+  about.jpg         -> About Us Main Photo
+  team-group.jpg    -> Professional Team Group Photo
+  team-1.jpg        -> Lead 1 Photo
+  team-2.jpg        -> Lead 2 Photo
+  cta-banner.jpg    -> Mid-Page "Book Your Date" Banner Photo
+  gallery-1.jpg     -> Gallery 1 (Mehndi)
+  gallery-2.jpg     -> Gallery 2 (Sangeet & Cocktail)
+  gallery-3.jpg     -> Gallery 3 (Haldi)
+  gallery-4.jpg     -> Gallery 4 (After Party)
+  gallery-5.jpg     -> Gallery 5 (Outdoor Decor 1)
+  gallery-6.jpg     -> Gallery 6 (Indoor Decor 1)
+  gallery-7.jpg     -> Gallery 7 (Outdoor Decor 2)
+  gallery-8.jpg     -> Gallery 8 (Indoor Decor 2)

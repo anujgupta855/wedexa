@@ -1,0 +1,5 @@
+# Wedexa Events & Entertainment - robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://wedexaevents.com/sitemap.xml

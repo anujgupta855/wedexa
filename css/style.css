@@ -1,0 +1,100 @@
+/* =========================================================================
+   Wedexa Events & Entertainment - Minimal Black & White Luxury Stylesheet
+   ========================================================================= */
+
+body {
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Navbar on Scroll */
+.nav-scrolled {
+    background-color: rgba(10, 10, 10, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Hero Slide Transitions */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s ease-in-out, visibility 0.9s ease-in-out;
+    z-index: 0;
+}
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+.hero-slide.active .hero-bg {
+    transform: scale(1.06);
+    transition: transform 7s ease-out;
+}
+.hero-bg {
+    transform: scale(1);
+    transition: transform 1s ease-out;
+}
+
+/* Crisp Silver-White Highlight Text */
+.text-gold-gradient {
+    background: linear-gradient(135deg, #FFFFFF 0%, #D4D4D4 50%, #FFFFFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Minimal Crisp White Button (for Dark Sections) */
+.btn-gold {
+    background: #FFFFFF;
+    color: #0A0A0A;
+    transition: all 0.3s ease;
+}
+.btn-gold:hover {
+    background: #E5E5E5;
+    box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Balanced Hairline Borders on Light & Dark Surfaces */
+.border-gold\/25,
+.border-gold\/30,
+.border-gold\/35,
+.border-gold\/40 {
+    border-color: rgba(128, 128, 128, 0.26);
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Seamless Transparent-Look Blending for Dark-on-White Logo JPG on Dark Surfaces */
+.brand-logo-light {
+    filter: invert(1) brightness(1.15) contrast(1.2);
+    mix-blend-mode: screen;
+}
+
+/* Minimal Monochrome Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+    background: #525252;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #A3A3A3;
+}
