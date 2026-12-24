@@ -78,15 +78,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroContainer = document.getElementById('heroSlidesContainer');
     const heroDotsContainer = document.getElementById('heroDotsContainer');
 
-    // ... existing code ...
+// ... existing code ...
     heroSlides.forEach((slide, idx) => {
         const slideEl = document.createElement('div');
         slideEl.className = `hero-slide ${idx === 0 ? 'active' : ''}`;
         slideEl.innerHTML = `
             <img src="${slide.local}" onerror="this.onerror=null;this.src='${slide.fallback}';" alt="${slide.title}" class="hero-bg w-full h-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/55 to-charcoal/35 sm:bg-gradient-to-r sm:from-charcoal/90 sm:via-maroon-dark/65 sm:to-charcoal/45"></div>
-            <div class="absolute inset-0 flex items-end pb-20 sm:pb-0 sm:items-center">
-                <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pt-24 sm:pt-16">
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-maroon-dark/65 to-charcoal/45"></div>
+            <div class="absolute inset-0 flex items-center">
+                <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pt-16">
                     <div class="max-w-3xl">
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/50 bg-maroon/65 backdrop-blur-md text-gold-light text-[10px] sm:text-sm font-medium tracking-widest uppercase mb-4 sm:mb-5">
                             <i class="fa-solid fa-crown text-gold"></i> ${slide.badge}
