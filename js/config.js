@@ -175,22 +175,22 @@ const SITE_CONFIG = {
             caption: "Sangeet Night • Real Wedexa Decor"
         })),
 
-        // Extra Day Wedding (Outdoor) Photos: daywedding-2.jpg to daywedding-14.jpg (13 photos)
+        // Extra Outdoor (Day Wedding) Photos: outdoor-2.jpg to outdoor-14.jpg (13 photos)
         ...Array.from({ length: 13 }, (_, i) => ({
-            local: `images/daywedding-${i + 2}.jpg`,
+            local: `images/outdoor-${i + 2}.jpg`,
             fallback: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80",
-            title: `Day Wedding Decor ${i + 2}`,
+            title: `Outdoor Decor ${i + 2}`,
             category: "outdoor",
-            caption: "Outdoor Day Wedding • Real Wedexa Decor"
+            caption: "Outdoor Wedding • Real Wedexa Decor"
         })),
 
-        // Extra Night Wedding (Indoor) Photos: nightwedding-2.jpg to nightwedding-22.jpg (21 photos)
+        // Extra Indoor (Night Wedding) Photos: indoor-2.jpg to indoor-22.jpg (21 photos)
         ...Array.from({ length: 21 }, (_, i) => ({
-            local: `images/nightwedding-${i + 2}.jpg`,
+            local: `images/indoor-${i + 2}.jpg`,
             fallback: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
-            title: `Night Wedding Decor ${i + 2}`,
+            title: `Indoor Decor ${i + 2}`,
             category: "indoor",
-            caption: "Royal Night Wedding • Real Wedexa Decor"
+            caption: "Royal Indoor Wedding • Real Wedexa Decor"
         }))
     ],
 
