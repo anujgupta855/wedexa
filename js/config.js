@@ -184,7 +184,7 @@ const SITE_CONFIG = {
             caption: "Outdoor Wedding • Real Wedexa Decor"
         })),
 
-        // Extra Indoor (Night Wedding) Photos: indoor-2.jpg to indoor-22.jpg (21 photos)
+        // Extra Indoor (Night Wedding) Photos: indoor-2.jpg to indoor-22.jpg (21 real photos)
         ...Array.from({ length: 21 }, (_, i) => ({
             local: `images/indoor-${i + 2}.jpg`,
             fallback: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
