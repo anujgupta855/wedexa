@@ -78,29 +78,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroContainer = document.getElementById('heroSlidesContainer');
     const heroDotsContainer = document.getElementById('heroDotsContainer');
 
+    // ... existing code ...
     heroSlides.forEach((slide, idx) => {
         const slideEl = document.createElement('div');
         slideEl.className = `hero-slide ${idx === 0 ? 'active' : ''}`;
         slideEl.innerHTML = `
-            <img src="${slide.local}" onerror="this.onerror=null;this.src='${slide.fallback}';" alt="${slide.title}" class="hero-bg w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-maroon-dark/65 to-charcoal/45"></div>
-            <div class="absolute inset-0 flex items-center">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-16">
+            <img src="${slide.local}" onerror="this.onerror=null;this.src='${slide.fallback}';" alt="${slide.title}" class="hero-bg w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/55 to-charcoal/35 sm:bg-gradient-to-r sm:from-charcoal/90 sm:via-maroon-dark/65 sm:to-charcoal/45"></div>
+            <div class="absolute inset-0 flex items-end pb-20 sm:pb-0 sm:items-center">
+                <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pt-24 sm:pt-16">
                     <div class="max-w-3xl">
-                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/50 bg-maroon/65 backdrop-blur-md text-gold-light text-xs sm:text-sm font-medium tracking-widest uppercase mb-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/50 bg-maroon/65 backdrop-blur-md text-gold-light text-[10px] sm:text-sm font-medium tracking-widest uppercase mb-4 sm:mb-5">
                             <i class="fa-solid fa-crown text-gold"></i> ${slide.badge}
                         </span>
-                        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">${slide.title}</h1>
-                        <p class="text-ivory/85 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">${slide.subtitle}</p>
-                        <div class="flex flex-wrap items-center gap-4">
-                            <a href="#enquiry" class="btn-gold text-charcoal font-bold text-xs sm:text-sm tracking-widest uppercase px-8 py-4 rounded-full shadow-xl">${slide.ctaText}</a>
-                            <a href="#gallery" class="px-8 py-4 rounded-full border border-gold/70 text-gold-light hover:bg-gold hover:text-charcoal font-semibold text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 backdrop-blur-sm">Explore Gallery</a>
+                        <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4 sm:mb-6">${slide.title}</h1>
+                        <p class="text-ivory/85 text-sm sm:text-lg max-w-2xl mb-6 sm:mb-8 leading-relaxed">${slide.subtitle}</p>
+                        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                            <a href="#enquiry" class="btn-gold text-charcoal font-bold text-xs sm:text-sm tracking-widest uppercase px-6 sm:px-8 py-3.5 sm:py-4 rounded-full shadow-xl">${slide.ctaText}</a>
+                            <a href="#gallery" class="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border border-gold/70 text-gold-light hover:bg-gold hover:text-charcoal font-semibold text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 backdrop-blur-sm">Explore Gallery</a>
                         </div>
                     </div>
                 </div>
             </div>
         `;
         heroContainer.appendChild(slideEl);
+// ... existing code ...
 
         const dot = document.createElement('button');
         dot.className = `hero-dot h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-9 bg-gold' : 'w-2.5 bg-white/40 hover:bg-gold/80'}`;
@@ -294,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxModal.classList.add('flex');
     }
 
+// ... existing code ...
     function renderGallery(filter = 'all') {
         galleryGrid.innerHTML = '';
         currentFilteredGallery = filter === 'all' ? gallery : gallery.filter(g => g.category === filter);
@@ -313,14 +316,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${item.caption ? `<p class="text-xs text-ivory/75 mt-1">${item.caption}</p>` : ''}
                 </div>
                 <div class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-charcoal/70 border border-gold/50 text-gold-light flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <i class="fa-solid fa-expand text-xs"></i>
+                    <i class="fa-solid ${filter === 'all' ? 'fa-images' : 'fa-expand'} text-xs"></i>
                 </div>
             `;
-            card.addEventListener('click', () => openLightbox(idx));
+            card.addEventListener('click', () => {
+                // If viewing "All", clicking a card opens its full category view
+                if (filter === 'all') {
+                    const targetBtn = document.querySelector(`.gallery-filter-btn[data-filter="${item.category}"]`);
+                    if (targetBtn) {
+                        targetBtn.click();
+                        document.getElementById('galleryFilters').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        return;
+                    }
+                }
+                // Otherwise (already inside category), open full-screen Lightbox
+                openLightbox(idx);
+            });
             galleryGrid.appendChild(card);
         });
     }
     renderGallery('all');
+// ... existing code ...
 
     document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {

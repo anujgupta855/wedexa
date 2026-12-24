@@ -18,8 +18,8 @@ const SITE_CONFIG = {
         whatsappNumber: "919919911992",
         instagramHandle: "@wedexaevents",
         instagramUrl: "https://www.instagram.com/wedexaevents/",
-        email: "wedexaevents@gmail.com",
-        location: "Lucknow (Gomti Nagar & Golf City), Sitapur, Kanpur, Ayodhya & Gorakhpur, UP",
+        email: "wedexaeventsandentertainment@gmail.com",
+        location: "Lucknow, Sitapur, Kanpur, Ayodhya & Gorakhpur, UP",
         cities: ["Lucknow", "Sitapur", "Kanpur", "Ayodhya", "Gorakhpur"],
         experienceYears: "5+",
         experienceLabel: "Years of Venue Decor Expertise"
@@ -137,7 +137,7 @@ const SITE_CONFIG = {
         }
     ],
 
-    // 7. Portfolio Gallery Items
+    // 7. Portfolio Gallery Items (Main 8 Cover Photos + Extra Real Photos starting from -2)
     gallery: [
         { local: "images/gallery-1.jpg", fallback: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80", title: "Colorful Boho Mehndi Canopy", category: "mehndi", caption: "Pre-Wedding • Vibrant Drapes & Seating" },
         { local: "images/gallery-2.jpg", fallback: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80", title: "Starlit Sangeet Performance Stage", category: "sangeet", caption: "Sangeet & Cocktail • Intelligent Lighting" },
@@ -146,7 +146,52 @@ const SITE_CONFIG = {
         { local: "images/gallery-5.jpg", fallback: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80", title: "Grand Outdoor Lawn & Fairy Lights", category: "outdoor", caption: "Outdoor Wedding • Star Lights & Floral Arches" },
         { local: "images/gallery-6.jpg", fallback: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80", title: "Royal Indoor Ballroom Stage", category: "indoor", caption: "Indoor Decor • Crystal Chandeliers & Floral Wall" },
         { local: "images/gallery-7.jpg", fallback: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80", title: "Pastel Outdoor Wedding Seating", category: "outdoor", caption: "Outdoor Decor • Peach & Ivory Canopy Setup" },
-        { local: "images/gallery-8.jpg", fallback: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80", title: "White Floral Engagement Backdrop", category: "indoor", caption: "Indoor Decor • Custom Monogram & Florals" }
+        { local: "images/gallery-8.jpg", fallback: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80", title: "White Floral Engagement Backdrop", category: "indoor", caption: "Indoor Decor • Custom Monogram & Florals" },
+
+        // Extra Haldi Photos: haldi-2.jpg to haldi-16.jpg (15 photos)
+        ...Array.from({ length: 15 }, (_, i) => ({
+            local: `images/haldi-${i + 2}.jpg`,
+            fallback: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80",
+            title: `Haldi Decor Setup ${i + 2}`,
+            category: "haldi",
+            caption: "Haldi Event • Real Wedexa Decor"
+        })),
+
+        // Extra Mehndi Photos: mehndi-2.jpg to mehndi-11.jpg (10 photos)
+        ...Array.from({ length: 10 }, (_, i) => ({
+            local: `images/mehndi-${i + 2}.jpg`,
+            fallback: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80",
+            title: `Mehndi Decor Setup ${i + 2}`,
+            category: "mehndi",
+            caption: "Mehndi Event • Real Wedexa Decor"
+        })),
+
+        // Extra Sangeet Photos: sangeet-2.jpg to sangeet-15.jpg (14 photos)
+        ...Array.from({ length: 14 }, (_, i) => ({
+            local: `images/sangeet-${i + 2}.jpg`,
+            fallback: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80",
+            title: `Sangeet & Cocktail ${i + 2}`,
+            category: "sangeet",
+            caption: "Sangeet Night • Real Wedexa Decor"
+        })),
+
+        // Extra Day Wedding (Outdoor) Photos: daywedding-2.jpg to daywedding-14.jpg (13 photos)
+        ...Array.from({ length: 13 }, (_, i) => ({
+            local: `images/daywedding-${i + 2}.jpg`,
+            fallback: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80",
+            title: `Day Wedding Decor ${i + 2}`,
+            category: "outdoor",
+            caption: "Outdoor Day Wedding • Real Wedexa Decor"
+        })),
+
+        // Extra Night Wedding (Indoor) Photos: nightwedding-2.jpg to nightwedding-22.jpg (21 photos)
+        ...Array.from({ length: 21 }, (_, i) => ({
+            local: `images/nightwedding-${i + 2}.jpg`,
+            fallback: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
+            title: `Night Wedding Decor ${i + 2}`,
+            category: "indoor",
+            caption: "Royal Night Wedding • Real Wedexa Decor"
+        }))
     ],
 
     // 8. Services List (From Wedexa PDF)
