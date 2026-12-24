@@ -462,8 +462,16 @@
                 <button data-filter="indoor" class="gallery-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-ivory text-charcoal hover:bg-maroon/10 border border-gold/30">Indoor Decor</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galleryGrid"></div>
+
+            <!-- View More / Show Less Button -->
+            <div id="gallery-load-more-wrap" class="text-center mt-10 hidden">
+                <button id="gallery-load-more-btn" type="button" class="btn-gold text-charcoal font-bold text-xs sm:text-sm tracking-widest uppercase px-8 py-3.5 rounded-full shadow-xl cursor-pointer">
+                    View More Photos
+                </button>
+            </div>
+
             <div class="mt-14 text-center reveal">
-                <div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-charcoal text-ivory px-7 py-5 rounded-3xl border border-gold/50 shadow-xl">
+                <div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-charcoal text-ivory px-7 py-5 rounded-2xl shadow-xl border border-gold/30">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center text-xl shadow-md">
                             <i class="fa-brands fa-instagram"></i>

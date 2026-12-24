@@ -269,109 +269,90 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 9. GALLERY & LIGHTBOX
-    const categoryLabels = {
-        mehndi: "Mehndi Decor", sangeet: "Sangeet & Cocktail", haldi: "Haldi Decor",
-        afterparty: "After Party", outdoor: "Outdoor Decor", indoor: "Indoor Decor"
-    };
+    // ... existing code ...
+    /* =========================================================================
+       PORTFOLIO GALLERY WITH "VIEW MORE PHOTOS" PAGINATION
+       ========================================================================= */
     const galleryGrid = document.getElementById('galleryGrid');
-    const lightboxModal = document.getElementById('lightboxModal');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCategory = document.getElementById('lightboxCategory');
-    const lightboxTitle = document.getElementById('lightboxTitle');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    let currentFilteredGallery = [...gallery];
-    let currentLightboxIndex = 0;
+    const loadMoreWrap = document.getElementById('gallery-load-more-wrap');
+    const loadMoreBtn = document.getElementById('gallery-load-more-btn');
+    const filterButtons = document.querySelectorAll('.gallery-filter-btn');
 
-    function openLightbox(index) {
-        const item = currentFilteredGallery[index];
-        if (!item) return;
-        currentLightboxIndex = index;
-        lightboxImg.onerror = () => { lightboxImg.onerror = null; lightboxImg.src = item.fallback; };
-        lightboxImg.src = item.local;
-        lightboxCategory.textContent = categoryLabels[item.category] || item.category;
-        lightboxTitle.textContent = item.title;
-        lightboxCaption.textContent = item.caption || '';
-        lightboxModal.classList.remove('hidden');
-        lightboxModal.classList.add('flex');
-    }
+    const INITIAL_PHOTOS = 8;   // Shuru me sirf 8 photos dikhengi
+    const LOAD_MORE_STEP = 8;   // Har click par 8 aur photos khulengi
+    let currentFilter = 'all';
+    let visibleCount = INITIAL_PHOTOS;
 
-// ... existing code ...
-    function renderGallery(filter = 'all') {
+    function renderGallery(filter = currentFilter, resetCount = false) {
+        if (!galleryGrid) return;
+        currentFilter = filter;
+        if (resetCount) visibleCount = INITIAL_PHOTOS;
+
+        const allItems = SITE_CONFIG.gallery || [];
+        const filteredItems = filter === 'all'
+            ? allItems
+            : allItems.filter(item => item.category === filter);
+
+        const itemsToShow = filteredItems.slice(0, visibleCount);
         galleryGrid.innerHTML = '';
-        currentFilteredGallery = filter === 'all' ? gallery : gallery.filter(g => g.category === filter);
-        currentFilteredGallery.forEach((item, idx) => {
-            const label = categoryLabels[item.category] || item.category;
+
+        itemsToShow.forEach((item) => {
             const card = document.createElement('div');
-            card.className = 'group relative rounded-3xl overflow-hidden shadow-lg border border-gold/25 cursor-pointer h-72 bg-charcoal';
+            card.className = 'group relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3] bg-charcoal cursor-pointer';
             card.innerHTML = `
-                <img src="${item.local}" loading="lazy" decoding="async"
-                     onerror="this.onerror=null;this.src='${item.fallback}';"
-                     alt="${item.title}"
-                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
-                <div class="absolute bottom-0 left-0 right-0 p-5 transform translate-y-1 group-hover:translate-y-0 transition-transform">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-gold-light">${label}</span>
-                    <h3 class="font-serif text-lg font-bold text-white mt-0.5">${item.title}</h3>
-                    ${item.caption ? `<p class="text-xs text-ivory/75 mt-1">${item.caption}</p>` : ''}
-                </div>
-                <div class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-charcoal/70 border border-gold/50 text-gold-light flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <i class="fa-solid ${filter === 'all' ? 'fa-images' : 'fa-expand'} text-xs"></i>
+                <img src="${item.local}" onerror="this.onerror=null;this.src='${item.fallback}';" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent flex flex-col justify-end p-5">
+                    <span class="text-gold-light text-[10px] font-semibold tracking-widest uppercase mb-1">${item.category}</span>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">${item.title}</h3>
+                    <p class="text-ivory/80 text-xs mt-0.5">${item.caption}</p>
                 </div>
             `;
-            card.addEventListener('click', () => {
-                // If viewing "All", clicking a card opens its full category view
-                if (filter === 'all') {
-                    const targetBtn = document.querySelector(`.gallery-filter-btn[data-filter="${item.category}"]`);
-                    if (targetBtn) {
-                        targetBtn.click();
-                        document.getElementById('galleryFilters').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        return;
-                    }
-                }
-                // Otherwise (already inside category), open full-screen Lightbox
-                openLightbox(idx);
-            });
             galleryGrid.appendChild(card);
         });
-    }
-    renderGallery('all');
-// ... existing code ...
 
-    document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        // View More / Show Less button control
+        if (loadMoreWrap && loadMoreBtn) {
+            if (filteredItems.length <= INITIAL_PHOTOS) {
+                loadMoreWrap.classList.add('hidden');
+            } else {
+                loadMoreWrap.classList.remove('hidden');
+                const remaining = filteredItems.length - visibleCount;
+                if (remaining > 0) {
+                    const nextBatch = Math.min(remaining, LOAD_MORE_STEP);
+                    loadMoreBtn.textContent = `View More Photos (+${nextBatch})`;
+                } else {
+                    loadMoreBtn.textContent = 'Show Less Photos';
+                }
+            }
+        }
+    }
+
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+            const total = currentFilter === 'all'
+                ? SITE_CONFIG.gallery.length
+                : SITE_CONFIG.gallery.filter(i => i.category === currentFilter).length;
+
+            if (visibleCount >= total) {
+                visibleCount = INITIAL_PHOTOS;
+                galleryGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                visibleCount += LOAD_MORE_STEP;
+            }
+            renderGallery(currentFilter, false);
+        });
+    }
+
+    filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            document.querySelectorAll('.gallery-filter-btn').forEach(b => {
-                b.classList.remove('bg-maroon', 'text-gold-light', 'shadow-md');
-                b.classList.add('bg-ivory', 'text-charcoal');
-            });
-            btn.classList.remove('bg-ivory', 'text-charcoal');
-            btn.classList.add('bg-maroon', 'text-gold-light', 'shadow-md');
-            renderGallery(btn.dataset.filter);
+            const filter = btn.dataset.filter || 'all';
+            renderGallery(filter, true);
         });
     });
 
-    document.getElementById('closeLightbox').addEventListener('click', () => {
-        lightboxModal.classList.add('hidden');
-        lightboxModal.classList.remove('flex');
-    });
-    lightboxModal.addEventListener('click', (e) => {
-        if (e.target === lightboxModal) {
-            lightboxModal.classList.add('hidden');
-            lightboxModal.classList.remove('flex');
-        }
-    });
-    document.addEventListener('keydown', (e) => {
-        if (lightboxModal.classList.contains('hidden')) return;
-        if (e.key === 'Escape') {
-            lightboxModal.classList.add('hidden');
-            lightboxModal.classList.remove('flex');
-        } else if (e.key === 'ArrowRight') {
-            openLightbox((currentLightboxIndex + 1) % currentFilteredGallery.length);
-        } else if (e.key === 'ArrowLeft') {
-            openLightbox((currentLightboxIndex - 1 + currentFilteredGallery.length) % currentFilteredGallery.length);
-        }
-    });
-
+    // Initial render
+    renderGallery('all', true);
+// ... existing code ...
     // 10. TESTIMONIALS CAROUSEL
     let currentTestimonial = 0;
     const testimonialContainer = document.getElementById('testimonialContainer');
