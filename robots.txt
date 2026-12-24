@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wedexaevents.com/sitemap.xml
+Sitemap: https://www.wedexaevents.com/sitemap.xml
